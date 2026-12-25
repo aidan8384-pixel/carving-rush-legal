@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carving Rush — Support &amp; Legal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="lang-en">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">CR</span>
+        <span>Carving Rush</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="ko">개인정보처리방침</span></a>
+          <a href="terms.html"><span data-lang="en">Terms</span><span data-lang="ko">이용약관</span></a>
+          <a href="delete-account.html"><span data-lang="en">Delete Account</span><span data-lang="ko">계정 삭제</span></a>
+        </nav>
+        <div class="lang-toggle">
+          <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div data-lang="en">
+        <h1>Carving Rush — Support &amp; Legal</h1>
+        <p class="meta">Official support and legal documentation for Carving Rush (iOS &amp; Android).</p>
+        <p>
+          Welcome to the official support page for <strong>Carving Rush</strong>, a 3D isometric voxel ski &amp; snowboard carving arcade game.
+        </p>
+
+        <div class="grid">
+          <a class="link-card" href="privacy.html">
+            <h3>Privacy Policy</h3>
+            <p>Learn how we collect, use, and protect your data, including AdMob, Supabase, and social sign-in.</p>
+          </a>
+          <a class="link-card" href="terms.html">
+            <h3>Terms of Service</h3>
+            <p>Rules of play, virtual items, in-app purchases, fair play, and leaderboard policies.</p>
+          </a>
+          <a class="link-card" href="delete-account.html">
+            <h3>Account &amp; Data Deletion</h3>
+            <p>Step-by-step guide to permanently delete your Carving Rush account and cloud data.</p>
+          </a>
+        </div>
+
+        <h2>Customer Support</h2>
+        <div class="callout">
+          <strong>Need help with purchases, account linking, or bug reports?</strong><br />
+          Email us at <a href="mailto:carvingrush.support@gmail.com"><strong>carvingrush.support@gmail.com</strong></a><br />
+          Please include your in-game nickname, device model (iOS/Android), and a brief description of the issue.
+        </div>
+      </div>
+
+      <div data-lang="ko">
+        <h1>Carving Rush — 고객지원 및 약관</h1>
+        <p class="meta">Carving Rush (iOS &amp; Android) 공식 고객지원 및 법적 안내 페이지입니다.</p>
+        <p>
+          3D 복셀 스키 &amp; 스노보드 카빙 아케이드 게임 <strong>Carving Rush</strong>의 공식 지원 페이지에 오신 것을 환영합니다.
+        </p>
+
+        <div class="grid">
+          <a class="link-card" href="privacy.html?lang=ko">
+            <h3>개인정보처리방침</h3>
+            <p>수집 항목, AdMob 광고, Supabase 클라우드 저장, 소셜 로그인 및 이용자 권리를 안내합니다.</p>
+          </a>
+          <a class="link-card" href="terms.html?lang=ko">
+            <h3>이용약관</h3>
+            <p>게임 이용 규칙, 가상 재화 및 인앱결제, 공정 플레이 및 리더보드 운영 정책을 안내합니다.</p>
+          </a>
+          <a class="link-card" href="delete-account.html?lang=ko">
+            <h3>계정 및 데이터 삭제 안내</h3>
+            <p>Carving Rush 계정과 서버에 저장된 모든 데이터를 영구 삭제하는 방법을 안내합니다.</p>
+          </a>
+        </div>
+
+        <h2>고객 문의 (Support)</h2>
+        <div class="callout">
+          <strong>결제, 계정 연동, 버그 제보 등 도움이 필요하신가요?</strong><br />
+          이메일: <a href="mailto:carvingrush.support@gmail.com"><strong>carvingrush.support@gmail.com</strong></a><br />
+          인게임 닉네임, 사용 기기(iOS/Android), 문의 내용을 함께 보내주시면 빠르게 도와드리겠습니다.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      &copy; 2026 beomsoo.shin. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+      try { localStorage.setItem('cr_legal_lang', lang); } catch (_) {}
+    }
+    (function initLang() {
+      const params = new URLSearchParams(location.search);
+      const q = params.get('lang');
+      const saved = (function () { try { return localStorage.getItem('cr_legal_lang'); } catch (_) { return null; } })();
+      const auto = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+      setLang(q === 'ko' || q === 'en' ? q : (saved || auto));
+    })();
+  </script>
+</body>
+</html>
