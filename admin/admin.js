@@ -22,11 +22,8 @@
   const authScreen = document.getElementById('auth-screen');
   const dashScreen = document.getElementById('dashboard-screen');
   const authError = document.getElementById('auth-error');
-  const authInfo = document.getElementById('auth-info');
   const dashError = document.getElementById('dash-error');
   const btnGoogle = document.getElementById('btn-google-login');
-  const btnMagic = document.getElementById('btn-magic-login');
-  const magicForm = document.getElementById('magic-form');
   const btnRefresh = document.getElementById('btn-refresh');
   const btnLogout = document.getElementById('btn-logout');
   const userSearch = document.getElementById('user-search');
@@ -63,13 +60,6 @@
   function showAuthError(msg) {
     authError.textContent = msg;
     authError.classList.remove('hidden');
-    authInfo.classList.add('hidden');
-  }
-
-  function showAuthInfo(msg) {
-    authInfo.textContent = msg;
-    authInfo.classList.remove('hidden');
-    authError.classList.add('hidden');
   }
 
   function showAuthScreen() {
@@ -93,7 +83,6 @@
       options: {
         redirectTo,
         queryParams: {
-          login_hint: ALLOWED_ADMIN_EMAIL,
           prompt: 'select_account',
         },
       },
@@ -101,25 +90,6 @@
     if (error) {
       btnGoogle.disabled = false;
       showAuthError('Google 로그인 오류: ' + error.message);
-    }
-  });
-
-  magicForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    btnMagic.disabled = true;
-    authError.classList.add('hidden');
-    const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await sb.auth.signInWithOtp({
-      email: ALLOWED_ADMIN_EMAIL,
-      options: { emailRedirectTo: redirectTo },
-    });
-    btnMagic.disabled = false;
-    if (error) {
-      showAuthError('매직 링크 발송 실패: ' + error.message);
-    } else {
-      showAuthInfo(
-        ALLOWED_ADMIN_EMAIL + ' 으로 로그인 링크를 보냈습니다. 메일함을 확인해 주세요!'
-      );
     }
   });
 
@@ -161,9 +131,7 @@
     if (email !== ALLOWED_ADMIN_EMAIL) {
       await sb.auth.signOut();
       showAuthScreen();
-      showAuthError(
-        `접근 거부: "${email || '게스트'}" 계정은 권한이 없습니다. ${ALLOWED_ADMIN_EMAIL} 계정으로만 접근할 수 있습니다.`
-      );
+      showAuthError('접근 권한이 없는 계정입니다.');
       return;
     }
     showDashboardScreen(email);
